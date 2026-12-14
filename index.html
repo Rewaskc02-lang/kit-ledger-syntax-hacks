@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181e23">
+<title>Kit Ledger</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap"><p class="brand">Kit Ledger</p><h1>Will every group<br>get a kit?</h1><p>Check stock before a lab or workshop. See what runs short and how much to borrow.</p></div></header>
+<main class="wrap">
+<section class="card" aria-labelledby="plan-title">
+<div class="toolbar"><h2 id="plan-title">Session plan</h2><div class="tools"><button id="example" type="button">Load example</button><button id="csv" type="button">Export CSV</button></div></div>
+<form id="plan">
+<label for="groups">Groups attending</label>
+<input id="groups" type="number" min="1" max="10000" required value="8">
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">In stock</th><th scope="col">Per kit</th><th scope="col">Shortfall</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody id="items"></tbody></table></div>
+<button id="add" type="button">+ Add item</button>
+</form>
+</section>
+<aside class="card summary" aria-labelledby="result-title"><h2 id="result-title">Kit capacity</h2><output id="capacity" aria-live="polite"></output><p id="details"></p><ul id="borrow"></ul></aside>
+</main>
+<footer class="wrap">Plans stay in this browser. Export a CSV to share your stock check.</footer>
+<template id="row"><tr>
+<td><input data-key="name" maxlength="80" placeholder="e.g. Multimeter" required></td>
+<td><input data-key="stock" type="number" min="0" max="10000" required></td>
+<td><input data-key="perKit" type="number" min="1" max="10000" required></td>
+<td data-short></td><td><button type="button" data-remove>Remove</button></td>
+</tr></template>
+</body>
+</html>
